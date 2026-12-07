@@ -347,7 +347,7 @@ const ReducedHome: React.FC = () => {
         setIsLoading(false);
 
         if (command === CommandEnum.start) {
-          const ws = new WebSocket('ws://localhost:8080');
+          const ws = new WebSocket('ws://localhost:8080/serial');
 
           ws.onmessage = (event) => {
             const newComingData: IComingData = JSON.parse(event.data);

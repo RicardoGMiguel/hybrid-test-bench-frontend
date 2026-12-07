@@ -149,7 +149,7 @@ const ReducedCycles: React.FC = () => {
     setLastCycleCommand(cycleCommand);
 
     if (cycleCommand === CycleCommandEnum.cycle_start) {
-      const socket = new WebSocket('ws://localhost:8080');
+      const socket = new WebSocket('ws://localhost:8080/serial');
 
       socket.onmessage = (event) => {
         const newComingData: IComingData = JSON.parse(event.data);

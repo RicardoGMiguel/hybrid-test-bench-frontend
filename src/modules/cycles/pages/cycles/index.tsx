@@ -172,17 +172,36 @@ const Cycles: React.FC = () => {
         setLastCycleCommand(CycleCommandEnum.cycle_stop);
       });
 
-      setLastCycleCommand(cycleCommand);
-
       if (cycleCommand === CycleCommandEnum.cycle_start) {
-        const socket = new WebSocket('ws://localhost:8080');
+        const socket = new WebSocket('ws://localhost:8080/opcua');
+
+        socket.onopen = () => {
+          console.log('✔ WebSocket OPC-UA conectado!');
+        };
 
         socket.onmessage = (event) => {
-          const newComingData = JSON.parse(event.data);
-          const newStateComingData: IComingData = newComingData.state;
+          try {
+            const newComingData = JSON.parse(event.data);
+            const newStateComingData: IComingData = newComingData.state;
 
-          setComingData(newStateComingData);
-          console.log(newStateComingData);
+            setComingData(newStateComingData);
+
+            console.log('Dados recebidos do OPC-UA:', newStateComingData);
+          } catch (error) {
+            console.error('Erro ao interpretar mensagem WebSocket:', error);
+          }
+        };
+
+        socket.onerror = (error) => {
+          console.error('Erro na conexão WebSocket:', error);
+        };
+
+        socket.onclose = (event) => {
+          console.log(
+            'WebSocket OPC-UA desconectado:',
+            event.code,
+            event.reason
+          );
         };
 
         setWs(socket);
@@ -213,6 +232,7 @@ const Cycles: React.FC = () => {
   );
 
   useEffect(() => {
+    console.log('comingData.state', comingData.state);
     if (!comingData) return;
 
     const { regenerationState, totalTime } = comingData.state;

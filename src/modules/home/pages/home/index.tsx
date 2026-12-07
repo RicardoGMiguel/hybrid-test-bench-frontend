@@ -440,7 +440,7 @@ const Home: React.FC = () => {
         setIsLoading(false);
 
         if (command === CommandEnum.start) {
-          const ws = new WebSocket('ws://localhost:8080');
+          const ws = new WebSocket('ws://localhost:8080/opcua');
 
           ws.onmessage = (event) => {
             const newComingData = JSON.parse(event.data);
